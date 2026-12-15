@@ -326,7 +326,7 @@ function LoginScreen() {
 
         <div className="bg-white rounded-2xl shadow-soft p-6 sm:p-7">
           <p className="text-sm text-neutral-600 mb-5">
-            Use the company Google account to continue. Access is limited to the approved White Beam Concepts email.
+            Use the company Google account to continue. Access is limited to the approved White Beam Concepts emails.
           </p>
           <button
             type="button"
@@ -342,7 +342,7 @@ function LoginScreen() {
             Continue with Google
           </button>
           <p className="text-xs text-neutral-400 mt-4">
-            Only <span className="text-neutral-600">whitebeamdesign@gmail.com</span> can sign in.
+            Only <span className="text-neutral-600">whitebeamdesign@gmail.com, whitebeaminfo@gmail.com</span> can sign in.
           </p>
         </div>
       </div>

@@ -1,7 +1,16 @@
 import { betterAuth } from "better-auth";
 import { Pool } from "@neondatabase/serverless";
 
-const allowedEmail = (process.env.ALLOWED_EMAIL || "whitebeamdesign@gmail.com").toLowerCase();
+const allowedEmails = new Set(
+  (
+    process.env.ALLOWED_EMAILS ||
+    process.env.ALLOWED_EMAIL ||
+    "whitebeamdesign@gmail.com,whitebeaminfo@gmail.com"
+  )
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean)
+);
 
 const baseURL =
   process.env.BETTER_AUTH_URL ||
@@ -31,7 +40,7 @@ export const auth = betterAuth({
       create: {
         before: async (user) => {
           const email = (user.email || "").toLowerCase();
-          if (email !== allowedEmail) {
+          if (!allowedEmails.has(email)) {
             return false;
           }
           return { data: user };
